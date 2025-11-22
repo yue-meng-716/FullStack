@@ -46,19 +46,9 @@ def login():
             logging.info('登录失败（密码错误）: user_hash=%s', db_config.anonymize_username(username))
             return render_template('login.html', message='密码错误')
     else:
-        # 用户不存在 -> 创建新用户
-        try:
-            success, reason = db_config.add_user(username, password)
-        except Exception as e:
-            logging.error('创建用户时数据库错误: %s', e)
-            return render_template('login.html', message='创建用户时数据库错误，请稍后重试')
-
-        if success:
-            logging.info('用户创建成功: user_hash=%s', db_config.anonymize_username(username))
-            return redirect(url_for('content.dashboard'))
-        else:
-            logging.info('用户创建失败: reason=%s, user_hash=%s', reason, db_config.anonymize_username(username))
-            return render_template('login.html', message='未能添加用户')
+        # 用户不存在 -> 直接返回错误信息
+        logging.info('登录失败（用户不存在）: user_hash=%s', db_config.anonymize_username(username))
+        return render_template('login.html', message='用户不存在，你无权登录')
 
 
 @auth.route('/result')
