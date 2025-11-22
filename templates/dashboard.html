@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}仪表盘 · 学习笔记{% endblock %}
+{% block content %}
+  <h1 style="color:var(--primary-600)">欢迎来到学习笔记</h1>
+  <p style="color:var(--muted)">这里展示你的学习轨迹与笔记摘要。使用侧边栏浏览不同模块。</p>
+
+  <section style="margin-top:1rem">
+    <h2 style="margin-bottom:0.75rem">近期学习</h2>
+    <div class="grid">
+      <a class="card-link" href="{{ url_for('content.study_journey') }}">
+        <article class="card">
+          <h3>学习之旅</h3>
+          <p class="muted">按阶段记录你的学习路线：目标、计划、成果。</p>
+        </article>
+      </a>
+      <a class="card-link" href="{{ url_for('content.reflections') }}">
+        <article class="card">
+          <h3>学习心得</h3>
+          <p class="muted">反思与总结有助于巩固知识。</p>
+        </article>
+      </a>
+      <a class="card-link" href="{{ url_for('content.achievements') }}">
+        <article class="card">
+          <h3>学习成果</h3>
+          <p class="muted">展示项目、笔记与成果集合。</p>
+        </article>
+      </a>
+    </div>
+  </section>
+
+  <section style="margin-top:1.25rem">
+    <h2 style="margin-bottom:0.75rem">快速入口</h2>
+    <div class="grid">
+      <a class="card-link" href="{{ url_for('content.new_note') }}">
+        <div class="card">
+          <h3>新建笔记</h3>
+          <p>卡片式编辑和标签管理。</p>
+        </div>
+      </a>
+      <a class="card-link" href="{{ url_for('content.bookmarks') }}">
+        <div class="card">
+          <h3>我的书签</h3>
+          <p>保存重要的学习资源链接。</p>
+        </div>
+      </a>
+      <a class="card-link" href="{{ url_for('content.weekly_review') }}">
+        <div class="card">
+          <h3>本周回顾</h3>
+          <p>查看本周学习统计与计划。</p>
+        </div>
+      </a>
+    </div>
+  </section>
+{% endblock %}

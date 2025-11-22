@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}本周回顾{% endblock %}
+{% block content %}
+  <h1>本周回顾</h1>
+  <p class="muted">查看本周学习统计与计划。</p>
+  <p>这是“本周回顾”页面的占位内容。</p>
+  <section class="content-block">
+    <div class="media">
+      <div class="media-text">
+        <h2>本周亮点</h2>
+        <p class="muted">在此显示本周要点、统计或图表（可以嵌入图片或图表截图）。</p>
+      </div>
+      <div class="media-images">
+        <div class="muted">图片/图表占位：将你的统计图放在 `static/images/` 并引用。</div>
+      </div>
+    </div>
+  </section>
+  <p><a href="{{ url_for('content.dashboard') }}">返回仪表盘</a></p>
+{% endblock %}

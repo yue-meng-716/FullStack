@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}学习之旅{% endblock %}
+{% block content %}
+  <h1>学习之旅</h1>
+  <p class="muted">按阶段记录你的学习路线：目标、计划、成果。</p>
+  <p>&nbsp;&nbsp;&nbsp;我从零开始了为期四个月的学习，时间短暂但让我对Web开发有了更深了解，规律的网课学习最终结出成果</p>
+  <section class="content-block">
+    <div class="media">
+      <div class="media-text">
+        <h2>学习路线</h2>
+        <p class="muted">你可以在此区域写较长的说明、步骤或心得，并在右侧放置图片或示意图。</p>
+        <p>&nbsp;&nbsp;&nbsp;从基础的python学习，再到数据处理基础，接下来才正式接触网页（其实这会上比较久，但会为后续的开发是打基础）。
+          对于全栈基础的学习，先从Web前端的学习开始，然后是Mysql，之后深入网页后端，学习了flask框架。最后还有补充自动化测试相关的知识。
+          每个新知识的学习都有简单的作业来巩固，每一次开始新篇章的时候又有综合实践练习，把学到的变成可用的代码。
+        </p>
+      </div>
+      <div class="media-images">
+        <!-- 将图片放在 static/images/ 下，然后使用下面的格式引用（注意使用正斜杠）： -->
+        <div class="muted">在此处放置图片（示例），也可以替换为你的图片文件名。</div>
+        <img src="{{ url_for('static', filename='images/screenshot-20251122.png') }}" alt="示意图">
+        
+      </div>
+    </div>
+  </section>
+  <p><a href="{{ url_for('content.dashboard') }}">返回仪表盘</a></p>
+{% endblock %}

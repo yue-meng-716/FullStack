@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}学习笔记{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/site.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo"></span><span>学习笔记</span></div>
+    <div class="nav-actions">
+      <button id="mobile-menu-toggle" class="icon-btn" aria-label="菜单">☰</button>
+      <button id="sidebar-toggle" class="icon-btn" aria-label="折叠侧边栏">⟲</button>
+      <button id="theme-toggle" class="icon-btn" aria-label="切换主题">🌓</button>
+    </div>
+  </header>
+
+  <div class="app-wrap">
+    <aside class="sidebar" role="navigation">
+      <nav>
+        <div class="section">
+          <a class="nav-item" href="{{ url_for('content.study_journey') }}"><span>🏁</span><span class="label">学习之旅</span></a>
+          <a class="nav-item" href="{{ url_for('content.reflections') }}"><span>📝</span><span class="label">学习心得</span></a>
+          <a class="nav-item" href="{{ url_for('content.achievements') }}"><span>📚</span><span class="label">学习成果</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="content">
+        {% block content %}{% endblock %}
+      </div>
+      <footer class="site-footer">© 2025 学习笔记 · 专注成长</footer>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='JS/site.js') }}"></script>
+</body>
+</html>

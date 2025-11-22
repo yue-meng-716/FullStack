@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}学习成果{% endblock %}
+{% block content %}
+  <h1>学习成果</h1>
+  <p class="muted">展示项目、笔记与成果集合。</p>
+  <p>“学习成果”页面的内容。</p>
+  <section class="content-block">
+    <div class="media stacked">
+      <div class="media-text">
+        <h2>一些小项目成果 — 爬取与处理</h2>
+        <p class="muted">爬取音乐和小说的练手项目，包含基本的请求、解析与数据存储逻辑，用于练习网络请求与文本处理。</p>
+      </div>
+      <div class="media-images">
+        <!-- 第一张图片对应上面段落（data-full 用于 lightbox，可指向大图） -->
+        <img src="{{ url_for('static', filename='images/2025-11-22-141218.png') }}" data-full="{{ url_for('static', filename='images/2025-11-22-141218.png') }}" alt="爬取示意图">
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block">
+    <div class="media stacked">
+      <div class="media-text">
+        <h2>一些小项目成果 — 网页制作</h2>
+        <p class="muted">简单网页制作与样式练习，包括响应式布局、表单交互与静态资源管理的实践。</p>
+      </div>
+      <div class="media-images">
+        <!-- 第二张图片对应上面段落（data-full 用于 lightbox） -->
+        <img src="{{ url_for('static', filename='images/2025-11-22-141720.png') }}" data-full="{{ url_for('static', filename='images/2025-11-22-141720.png') }}" alt="网页示意图">
+      </div>
+    </div>
+  </section>
+  <p><a href="{{ url_for('content.dashboard') }}">返回仪表盘</a></p>
+{% endblock %}
